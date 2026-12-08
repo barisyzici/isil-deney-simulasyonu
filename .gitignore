@@ -1,0 +1,6 @@
+isil_deney
+isil_deney.exe
+main.exe
+*.o
+*.obj
+.vscode/
