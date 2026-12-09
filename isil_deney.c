@@ -9,7 +9,7 @@
 #define MALZEME_SAYISI 8
 #define C_SU 4186.0
 
-/* --- Yardımcı Fonksiyon Prototipleri --- */
+// Yardımcı Fonksiyon Prototipleri
 void tamponTemizle(void);
 void satirOku(const char *mesaj, char *hedef, int boyut);
 int okuInt(const char *mesaj);
@@ -22,7 +22,7 @@ void hizaliMetinYazdir(const char *metin, int genislik);
 void tutanakUstBilgiYazdir(const char *muhendis, const char *sicilNo);
 void tutanakEnBuyukEnKucukYazdir(const char **malzemeler, const double *sonuc, const char *birim);
 
-/* --- Deney Fonksiyon Prototipleri --- */
+// Deney Fonksiyon Prototipleri
 int deney1(const char **malzemeler, const double *c, const double *m, const double *dT,
            const char *muhendis, const char *sicilNo);
 int deney2(const char **malzemeler, const double *c, const double *Q, const double *m,
@@ -42,16 +42,16 @@ int deney8(const char **malzemeler, const double *c, const double *m, const doub
 int deney9(const char **malzemeler, const double *c, const double *m1, const double *m2,
            const double *T1, const double *T2, const char *muhendis, const char *sicilNo);
 
-/* --- Yardımcı Fonksiyon Tanımları --- */
+// Yardımcı Fonksiyon Tanımları
 
-/* scanf sonrasında veya hatalı girişte stdin tamponunu temizler */
+// scanf sonrasında veya hatalı girişte stdin tamponunu temizler
 void tamponTemizle(void) {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF) {
     }
 }
 
-/* Boşluk içerebilen metinleri (ad, sicil no vb.) güvenli şekilde okur */
+// Boşluk içerebilen metinleri (ad, sicil no vb.) güvenli şekilde okur
 void satirOku(const char *mesaj, char *hedef, int boyut) {
     printf("%s", mesaj);
     if (fgets(hedef, boyut, stdin) != NULL) {
@@ -64,7 +64,7 @@ void satirOku(const char *mesaj, char *hedef, int boyut) {
     }
 }
 
-/* Harf veya geçersiz karakter girildiğinde takılmadan tam sayı okur */
+// Harf veya geçersiz karakter girildiğinde takılmadan tam sayı okur
 int okuInt(const char *mesaj) {
     int deger;
     int basarili;
@@ -80,7 +80,7 @@ int okuInt(const char *mesaj) {
     }
 }
 
-/* Negatif olabilen (sıcaklık, ΔT, Q vb.) ondalıklı sayıları güvenli okur */
+// Negatif olabilen (sıcaklık, ΔT, Q vb.) ondalıklı sayıları güvenli okur
 double okuDouble(const char *mesaj) {
     double deger;
     int basarili;
@@ -131,7 +131,7 @@ void enBuyukEnKucuk(const double *sonuclar, int n, int *maxIndis, int *minIndis)
     }
 }
 
-/* Tutanak ayıraç çizgisi yazdırır */
+// Tutanak ayıraç çizgisi yazdırır
 void cizgiYazdir(char karakter, int uzunluk) {
     int i;
     for (i = 0; i < uzunluk; i++) {
@@ -140,7 +140,7 @@ void cizgiYazdir(char karakter, int uzunluk) {
     putchar('\n');
 }
 
-/* UTF-8 metindeki bayt değil gerçek karakter sayısını hesaplar */
+// UTF-8 metindeki bayt değil gerçek karakter sayısını hesaplar
 int utf8Uzunluk(const char *metin) {
     int sayac = 0;
     const char *p = metin;
@@ -154,7 +154,7 @@ int utf8Uzunluk(const char *metin) {
     return sayac;
 }
 
-/* UTF-8 karakter uzunluğuna göre sağa boşluk ekleyerek metni hizalar */
+// UTF-8 karakter uzunluğuna göre sağa boşluk ekleyerek metni hizalar
 void hizaliMetinYazdir(const char *metin, int genislik) {
     int i;
     int uzunluk = utf8Uzunluk(metin);
@@ -165,14 +165,14 @@ void hizaliMetinYazdir(const char *metin, int genislik) {
     }
 }
 
-/* Tutanağın üst başlık (44 karakter genişlik, ortalı) ve mühendis bilgilerini yazdırır */
+// Tutanağın üst başlık (44 karakter genişlik, ortalı) ve mühendis bilgilerini yazdırır
 void tutanakUstBilgiYazdir(const char *muhendis, const char *sicilNo) {
     printf("\n============== DENEY TUTANAĞI ==============\n");
     printf("Mühendis : %s\n", muhendis);
     printf("Sicil No : %s\n", sicilNo);
 }
 
-/* En yüksek ve en düşük malzeme satırlarını yazdırır */
+// En yüksek ve en düşük malzeme satırlarını yazdırır
 void tutanakEnBuyukEnKucukYazdir(const char **malzemeler, const double *sonuc, const char *birim) {
     int maxIndis = 0;
     int minIndis = 0;
@@ -184,9 +184,9 @@ void tutanakEnBuyukEnKucukYazdir(const char **malzemeler, const double *sonuc, c
     cizgiYazdir('=', 44);
 }
 
-/* --- Deney Fonksiyonları --- */
+// Deney Fonksiyonları
 
-/* Deney 1: Isı Miktarı (Q = m * c * ΔT) */
+// Deney 1: Isı Miktarı (Q = m * c * ΔT)
 int deney1(const char **malzemeler, const double *c, const double *m, const double *dT,
            const char *muhendis, const char *sicilNo) {
     int i;
@@ -222,7 +222,7 @@ int deney1(const char **malzemeler, const double *c, const double *m, const doub
     return 1;
 }
 
-/* Deney 2: Sıcaklık Değişimi (ΔT = Q / (m * c)) */
+// Deney 2: Sıcaklık Değişimi (ΔT = Q / (m * c))
 int deney2(const char **malzemeler, const double *c, const double *Q, const double *m,
            const char *muhendis, const char *sicilNo) {
     int i;
@@ -258,7 +258,7 @@ int deney2(const char **malzemeler, const double *c, const double *Q, const doub
     return 1;
 }
 
-/* Deney 3: Kütle Ölçümü (m = rho * V) */
+// Deney 3: Kütle Ölçümü (m = rho * V)
 int deney3(const char **malzemeler, const double *rho, const double *V,
            const char *muhendis, const char *sicilNo) {
     int i;
@@ -287,7 +287,7 @@ int deney3(const char **malzemeler, const double *rho, const double *V,
     return 1;
 }
 
-/* Deney 4: Isı Sığası (kütle = rho * V, C = kütle * c) */
+// Deney 4: Isı Sığası (kütle = rho * V, C = kütle * c)
 int deney4(const char **malzemeler, const double *rho, const double *c, const double *V,
            const char *muhendis, const char *sicilNo) {
     int i;
@@ -317,7 +317,7 @@ int deney4(const char **malzemeler, const double *rho, const double *c, const do
     return 1;
 }
 
-/* Deney 5: Boyca Uzama (ΔL = L0 * alfa * ΔT) */
+// Deney 5: Boyca Uzama (ΔL = L0 * alfa * ΔT)
 int deney5(const char **malzemeler, const double *alfa, const double *L0, const double *dT,
            const char *muhendis, const char *sicilNo) {
     int i;
@@ -360,7 +360,7 @@ int deney5(const char **malzemeler, const double *alfa, const double *L0, const 
     return 1;
 }
 
-/* Deney 6: Hacimce Genleşme (ΔV = V0 * 3 * alfa * ΔT, cm³) */
+// Deney 6: Hacimce Genleşme (ΔV = V0 * 3 * alfa * ΔT, cm³)
 int deney6(const char **malzemeler, const double *alfa, const double *V0, const double *dT,
            const char *muhendis, const char *sicilNo) {
     int i;
@@ -395,8 +395,7 @@ int deney6(const char **malzemeler, const double *alfa, const double *V0, const 
     free(sonuc);
     return 1;
 }
-
-/* Deney 7: Isı İletimi (P = k * A * (T1 - T2) / d) */
+// Deney 7: Isı İletimi (P = k * A * (T1 - T2) / d)
 int deney7(const char **malzemeler, const double *k, const double *A, const double *d,
            const double *T1, const double *T2, const char *muhendis, const char *sicilNo) {
     int i;
@@ -433,7 +432,7 @@ int deney7(const char **malzemeler, const double *k, const double *A, const doub
     return 1;
 }
 
-/* Deney 8: Isıtıcı Süresi (t = m * c * ΔT / P) */
+// Deney 8: Isıtıcı Süresi (t = m * c * ΔT / P)
 int deney8(const char **malzemeler, const double *c, const double *m, const double *dT,
            const double *P, const char *muhendis, const char *sicilNo) {
     int i;
@@ -466,7 +465,7 @@ int deney8(const char **malzemeler, const double *c, const double *m, const doub
     return 1;
 }
 
-/* Deney 9: Isıl Denge (Tson = (m1*c*T1 + m2*C_SU*T2) / (m1*c + m2*C_SU)) */
+// Deney 9: Isıl Denge (Tson = (m1*c*T1 + m2*C_SU*T2) / (m1*c + m2*C_SU))
 int deney9(const char **malzemeler, const double *c, const double *m1, const double *m2,
            const double *T1, const double *T2, const char *muhendis, const char *sicilNo) {
     int i;
@@ -512,7 +511,7 @@ int main(void) {
     SetConsoleCP(65001);
 #endif
 
-    /* Paralel malzeme dizileri */
+    // Paralel malzeme dizileri
     const char *malzemeler[MALZEME_SAYISI] = {
         "Alüminyum", "Bakır", "Demir", "Gümüş",
         "Altın", "Kurşun", "Titanyum", "Cam"
